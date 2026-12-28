@@ -324,6 +324,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* điện thoại xoay ngang */
 #turn{display:none}
 @media(orientation:landscape) and (max-height:500px) and (pointer:coarse){#turn{display:grid;place-items:center;position:fixed;inset:0;z-index:20;background:#050505;color:#fff;text-align:center;padding:24px;font:italic 500 26px/1.5 'Cormorant Garamond',serif}}
+/* bìa chương: chữ bay vào rõ ràng */
+.txt.chap.in h3>span{animation:fromL .9s .2s cubic-bezier(.16,1,.3,1) both}
+.txt.chap.in h3>span+span{animation-name:fromR;animation-delay:.45s}
+.txt.chap.in>.orn{animation:spread .9s .1s both}
+.txt.chap.in>b:not(.stamp),.txt.chap.in>.big{animation:zoom .8s .15s cubic-bezier(.16,1,.3,1) both}
+@keyframes fromL{from{translate:-100vw 0;opacity:0}}
+@keyframes fromR{from{translate:100vw 0;opacity:0}}
+@keyframes spread{from{letter-spacing:.8em;opacity:0}}
+@keyframes zoom{from{scale:2.6;opacity:0}}
 </style></head><body><div id="turn">Xoay dọc điện thoại lại nha 🐾</div>
 <div id="gate"><div class="ava"><img src="img/paw.jpg" alt="Chân mèo"><b>🐾</b></div><div class="silver">Nhà của Bạc</div><small>CREATOR ROLEPLAY | SILVER.</small><div>⌎₍ ^. .^₎</div><div>— trại cải tạo mèo hoang 🐾</div><button id="enter">Bước vào trại</button></div>
 <div id="slash"><img src="img/claw.png" alt=""></div><div id="grain"></div>
