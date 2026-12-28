@@ -318,7 +318,13 @@ h1,.silver{background:linear-gradient(100deg,#777 20%,#fff 40%,#999 55%,#eee 75%
 @media(min-width:760px){.txt.gb .huge{font-size:min(36vw,21vh,200px)}}
 /* trang chữ chỉ hiện dần, không trượt ngang */
 .txt.story>*{transform:none;transition:opacity .35s;transition-delay:0s!important}
-</style></head><body>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* màn rất nhỏ */
+@media(max-height:600px){.txt.gb .huge{font-size:min(30vw,17vh)}.gb.shot .noti.big i{padding:8px 0}.txt.gb.shot h3{font-size:min(17vw,11vh)}}
+/* điện thoại xoay ngang */
+#turn{display:none}
+@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){#turn{display:grid;place-items:center;position:fixed;inset:0;z-index:20;background:#050505;color:#fff;text-align:center;padding:24px;font:italic 500 26px/1.5 'Cormorant Garamond',serif}}
+</style></head><body><div id="turn">Xoay dọc điện thoại lại nha 🐾</div>
 <div id="gate"><div class="ava"><img src="img/paw.jpg" alt="Chân mèo"><b>🐾</b></div><div class="silver">Nhà của Bạc</div><small>CREATOR ROLEPLAY | SILVER.</small><div>⌎₍ ^. .^₎</div><div>— trại cải tạo mèo hoang 🐾</div><button id="enter">Bước vào trại</button></div>
 <div id="slash"><img src="img/claw.png" alt=""></div><div id="grain"></div>
 <div id="stage"><main id="strip"></main></div><div id="space"></div>
