@@ -316,6 +316,8 @@ h1,.silver{background:linear-gradient(100deg,#777 20%,#fff 40%,#999 55%,#eee 75%
 @media(max-height:660px){.hl .face{height:13vh}.mc u{display:none}.qk .face{height:28vh}}
 .hl .cv .stamp{top:9%}
 @media(min-width:760px){.txt.gb .huge{font-size:min(36vw,21vh,200px)}}
+/* trang chữ chỉ hiện dần, không trượt ngang */
+.txt.story>*{transform:none;transition:opacity .35s;transition-delay:0s!important}
 </style></head><body>
 <div id="gate"><div class="ava"><img src="img/paw.jpg" alt="Chân mèo"><b>🐾</b></div><div class="silver">Nhà của Bạc</div><small>CREATOR ROLEPLAY | SILVER.</small><div>⌎₍ ^. .^₎</div><div>— trại cải tạo mèo hoang 🐾</div><button id="enter">Bước vào trại</button></div>
 <div id="slash"><img src="img/claw.png" alt=""></div><div id="grain"></div>
@@ -470,10 +472,11 @@ strip.querySelectorAll(".btns [data-k]").forEach(b=>b.remove());
 const max=()=>Math.max(0,strip.scrollWidth-innerWidth);
 function size(){$("#space").style.height=max()+innerHeight+"px"}size();addEventListener("resize",size);
 document.fonts.ready.then(story);
-function frame(){cur+=(scrollY-cur)*(calm?1:.1);const w=innerWidth,x=Math.min(cur,max());
+const touch=matchMedia('(pointer:coarse)').matches;
+function frame(){cur+=(scrollY-cur)*(calm||touch?1:.18);if(Math.abs(scrollY-cur)<.5)cur=scrollY;const w=innerWidth,x=Math.min(cur,max());
 strip.style.transform=`translate3d(${-x}px,0,0)`;
 if(!calm)[...pics,...extra].forEach(p=>{const k=Math.max(-1,Math.min(1,(p.offsetLeft+p.offsetWidth/2-x-w/2)/w));const im=p.firstElementChild;im.style.transform=`translateX(${-k*4.5}%) scale(1.1)`;im.style.filter=`grayscale(${Math.min(1,Math.abs(k)*1.8)}) contrast(1.12)`});
-if(entered)txts.forEach(t=>{const l=t.offsetLeft-x;t.classList.toggle("in",l<w*.72&&l+t.offsetWidth>w*.25)});
+if(entered)txts.forEach(t=>{const l=t.offsetLeft-x;{if(l<w*.92&&l+t.offsetWidth>w*.08)t.classList.add("in")}});
 $("#dot").style.left=x/(max()||1)*100+"%";
 let n=0;pics.forEach((p,i)=>{if(p.offsetLeft-x<w/2)n=i});if(n!==now){now=n;tabs.forEach((b,i)=>b.classList.toggle("on",i===n))}
 requestAnimationFrame(frame)}frame();
