@@ -402,6 +402,21 @@ body.open #tab{display:block}
 #home figcaption{font:700 21px/1.4 'Cormorant Garamond',serif;text-align:center}
 #home figure button,#home figure a{display:block;width:100%;box-sizing:border-box;margin:0;text-align:center;text-decoration:none;font:500 12px/1 'Be Vietnam Pro',sans-serif;padding:11px 4px;border:1px solid #fff6;background:none;color:#fff;cursor:pointer}
 #home figure a{background:var(--r);border-color:var(--r)}
+#tab{background:none;border:0;padding:8px 2px;font:italic 500 24px/1 'Cormorant Garamond',serif;border-bottom:1px solid var(--r);text-shadow:0 1px 8px #000,0 0 4px #000}
+#home.on~#tab{color:#fff}
+#home .head{display:flex;align-items:flex-end;gap:6px;margin:0 0 26px;font:700 clamp(58px,19vw,112px)/1.15 'Cormorant Garamond',serif;text-transform:uppercase;letter-spacing:-.02em}
+#home .head i{font:italic 300 .36em/2.6 'Cormorant Garamond',serif;text-transform:none;color:var(--r)}
+#home .head em{margin-left:auto;font:italic 300 20px/3 'Cormorant Garamond',serif}
+#home .list{gap:30px 14px;padding-bottom:40px}
+#home figure{position:relative;gap:0}
+#home figure:nth-child(even){translate:0 40px}
+#home figure img{aspect-ratio:2/3;filter:grayscale(1) contrast(1.15);transition:filter .5s}
+#home figure:hover img,#home figure:active img{filter:none}
+#home figure b{position:absolute;top:0;left:0;background:var(--r);color:#fff;font:italic 500 16px/1 'Cormorant Garamond',serif;padding:6px 9px}
+#home figcaption{position:relative;margin:-34px 0 6px;text-align:left;font:italic 300 clamp(28px,8.5vw,42px)/1.15 'Cormorant Garamond',serif;text-transform:uppercase;text-shadow:0 2px 12px #000}
+#home figcaption span{display:block;padding-left:6px}#home figcaption span+span{padding-left:26px;font-weight:700;font-style:normal}
+#home figure button,#home figure a{background:none;border:0;border-top:1px solid #fff4;text-align:left;padding:11px 0;font:italic 500 19px/1 'Cormorant Garamond',serif}
+#home figure a{background:none;color:#e0454f}
 </style></head><body><div id="turn">Xoay dọc điện thoại lại nha 🐾</div>
 <div id="gate"><div class="ava"><img src="img/paw.jpg" alt="Chân mèo"><b>🐾</b></div><div class="silver">Nhà của Bạc</div><small>CREATOR ROLEPLAY | SILVER.</small><div>⌎₍ ^. .^₎</div><div>— trại cải tạo mèo hoang 🐾</div><button id="enter">Bước vào trại</button></div>
 <div id="slash"><img src="img/claw.png" alt=""></div><div id="grain"></div>
@@ -616,10 +631,10 @@ $("#enter").onclick=()=>{if(!calm){$("#slash").classList.add("go");$("#gate").cl
 $("#close").onclick=()=>dlg.close();
 $("#copy").onclick=()=>navigator.clipboard.writeText(text).then(()=>$("#copy").textContent="Đã copy ✓").catch(()=>$("#copy").textContent="Bôi đen để copy nha");
 /* tab danh sách: hồ sơ creator + toàn bộ char */
-const home=document.createElement("div"),tab=document.createElement("button");home.id="home";tab.id="tab";tab.textContent="☰ Danh sách";
-home.innerHTML=`<div class="wrap"><div class="pro"><img src="img/paw.jpg" alt="Silver"><h2>Nhà của Bạc</h2><small>CREATOR ROLEPLAY | SILVER.</small><p>⌎₍ ^. .^₎<br>— trại cải tạo mèo hoang 🐾</p></div><div class="list">${C.map((c,i)=>`<figure><img src="${c.img}" alt="${c.name}" loading="lazy"><figcaption>${c.name}</figcaption><button data-i="${i}">Xem hồ sơ</button><a href="${c.link}" target="_blank" rel="noopener">Chat trên ggAi ↗</a></figure>`).join("")}</div></div>`;
+const home=document.createElement("div"),tab=document.createElement("button");home.id="home";tab.id="tab";tab.textContent="Index";
+home.innerHTML=`<div class="wrap"><div class="pro"><img src="img/paw.jpg" alt="Silver"><h2>Nhà của Bạc</h2><small>CREATOR ROLEPLAY | SILVER.</small><p>⌎₍ ^. .^₎<br>— trại cải tạo mèo hoang 🐾</p></div><h3 class="head"><i>the</i>Strays<em>(07)</em></h3><div class="list">${C.map((c,i)=>`<figure><img src="${c.img}" alt="${c.name}" loading="lazy"><b>No.0${i+1}</b><figcaption>${c.name.split(" ").map(w=>`<span>${w}</span>`).join("")}</figcaption><button data-i="${i}">Read story</button><a href="${c.link}" target="_blank" rel="noopener">Chat ↗</a></figure>`).join("")}</div></div>`;
 document.body.append(home,tab);
-const showHome=on=>{home.classList.toggle("on",on);document.documentElement.style.overflow=on?"hidden":"";tab.textContent=on?"✕ Đóng":"☰ Danh sách"};
+const showHome=on=>{home.classList.toggle("on",on);document.documentElement.style.overflow=on?"hidden":"";tab.textContent=on?"Close":"Index"};
 tab.onclick=()=>showHome(!home.classList.contains("on"));
 home.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;showHome(false);const x=pics[b.dataset.i].offsetLeft;cur=x;scrollTo(0,x)});
 </script></body></html>
