@@ -431,6 +431,10 @@ body.open #tab{display:block}
 #home.on .pro,#home.on .head,#home.on figure{animation:show .6s .15s cubic-bezier(.16,1,.3,1) both}
 #home.on figure:nth-child(2){animation-delay:.23s}#home.on figure:nth-child(3){animation-delay:.31s}#home.on figure:nth-child(n+4){animation-delay:.39s}
 @keyframes show{from{opacity:0;clip-path:inset(100% 0 0 0)}to{opacity:1;clip-path:inset(0)}}
+#tab{background:none;border:0;padding:0;top:10px;gap:3px;border-bottom:1px solid #fff6}
+body.open #tab{display:flex}
+#tab button{margin:0;border:1px solid #fff6;border-bottom:0;border-radius:9px 9px 0 0;background:#050505cc;color:#fff;padding:8px 13px 9px;font:italic 500 17px/1 'Cormorant Garamond',serif;cursor:pointer;clip-path:none}
+#tab button.sel{background:#f1efec;color:#111;border-color:#f1efec;font-weight:700}
 </style></head><body><div id="turn">Xoay dọc điện thoại lại nha 🐾</div>
 <div id="gate"><div class="ava"><img src="img/paw.jpg" alt="Chân mèo"><b>🐾</b></div><div class="silver">Nhà của Bạc</div><small>CREATOR ROLEPLAY | SILVER.</small><div>⌎₍ ^. .^₎</div><div>— trại cải tạo mèo hoang 🐾</div><button id="enter">Bước vào trại</button></div>
 <div id="slash"><img src="img/claw.png" alt=""></div><div id="grain"></div>
@@ -645,13 +649,13 @@ $("#enter").onclick=()=>{if(!calm){$("#slash").classList.add("go");$("#gate").cl
 $("#close").onclick=()=>dlg.close();
 $("#copy").onclick=()=>navigator.clipboard.writeText(text).then(()=>$("#copy").textContent="Đã copy ✓").catch(()=>$("#copy").textContent="Bôi đen để copy nha");
 /* tab danh sách: hồ sơ creator + toàn bộ char */
-const home=document.createElement("div"),tab=document.createElement("button");home.id="home";tab.id="tab";tab.textContent="Index";
-home.innerHTML=`<div class="wrap"><div class="pro"><img src="img/paw.jpg" alt="Silver"><h2>Nhà của Bạc</h2><small>CREATOR ROLEPLAY | SILVER.</small><p>⌎₍ ^. .^₎<br>— trại cải tạo mèo hoang 🐾</p></div><h3 class="head"><i>the</i>Strays<em>(07)</em></h3><div class="list">${C.map((c,i)=>`<figure><img src="${c.img}" alt="${c.name}" loading="lazy"><b>No.0${i+1}</b><figcaption>${c.name.split(" ").map(w=>`<span>${w}</span>`).join("")}</figcaption><button data-i="${i}">Read story</button><a href="${c.link}" target="_blank" rel="noopener">Chat ↗</a></figure>`).join("")}</div></div>`;
+const home=document.createElement("div"),tab=document.createElement("div");home.id="home";tab.id="tab";tab.innerHTML=`<button data-v="file" class="sel">The File</button><button data-v="roster">The Roster</button>`;
+home.innerHTML=`<div class="wrap"><div class="pro"><img src="img/paw.jpg" alt="Silver"><h2>Nhà của Bạc</h2><small>CREATOR ROLEPLAY | SILVER.</small><p>⌎₍ ^. .^₎<br>— trại cải tạo mèo hoang 🐾</p></div><h3 class="head"><i>the</i>Roster<em>(07)</em></h3><div class="list">${C.map((c,i)=>`<figure><img src="${c.img}" alt="${c.name}" loading="lazy"><b>No.0${i+1}</b><figcaption>${c.name.split(" ").map(w=>`<span>${w}</span>`).join("")}</figcaption><button data-i="${i}">Read story</button><a href="${c.link}" target="_blank" rel="noopener">Chat ↗</a></figure>`).join("")}</div></div>`;
 document.body.append(home,tab);
-const showHome=on=>{home.classList.toggle("on",on);document.documentElement.style.overflow=on?"hidden":"";tab.textContent=on?"Close":"Index"};
+const showHome=on=>{home.classList.toggle("on",on);document.documentElement.style.overflow=on?"hidden":"";tab.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",(x.dataset.v==="roster")===on))};
 const wipe=document.createElement("div");wipe.id="wipe";wipe.innerHTML="<i></i><i></i><b></b>";document.body.append(wipe);
 let busy=false;const flip=(word,swap)=>{if(calm)return swap();if(busy)return;busy=true;const b=wipe.querySelector("b");b.innerHTML=word.split(" ").map(w=>`<span>${w}</span>`).join("");wipe.classList.add("go");
 setTimeout(swap,430);setTimeout(()=>{wipe.classList.remove("go");busy=false},1050)};
-tab.onclick=()=>{const on=!home.classList.contains("on");flip(on?"the Strays":"Nhà của Bạc",()=>{if(on)home.scrollTop=0;showHome(on)})};
+tab.onclick=e=>{const b=e.target.closest("button");if(!b||b.classList.contains("sel"))return;const on=b.dataset.v==="roster";flip(on?"the Roster":"the File",()=>{if(on)home.scrollTop=0;showHome(on)})};
 home.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;flip(C[b.dataset.i].name,()=>{showHome(false);const x=pics[b.dataset.i].offsetLeft;cur=x;scrollTo(0,x)})});
 </script></body></html>
