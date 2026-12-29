@@ -417,6 +417,20 @@ body.open #tab{display:block}
 #home figcaption span{display:block;padding-left:6px}#home figcaption span+span{padding-left:26px;font-weight:700;font-style:normal}
 #home figure button,#home figure a{border:1px solid #fff6;text-align:center;padding:9px 4px 11px;margin-top:7px;font:italic 500 18px/1 'Cormorant Garamond',serif}
 #home figure a{background:var(--r);border-color:var(--r);color:#fff}
+#wipe{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden;visibility:hidden;display:grid;place-items:center}
+#wipe.go{visibility:visible;pointer-events:auto}
+#wipe i{position:absolute;top:0;bottom:0;left:-30%;width:160%;background:var(--r);clip-path:polygon(18% 0,100% 0,82% 100%,0 100%);translate:110% 0}
+#wipe i+i{background:#050505}
+#wipe.go i{animation:sweep 1.05s cubic-bezier(.76,0,.24,1) both}
+#wipe.go i+i{animation-delay:.07s;animation-duration:.96s}
+#wipe b{position:relative;text-align:center;color:#fff;font:700 clamp(52px,17vw,120px)/1.1 'Cormorant Garamond',serif;text-transform:uppercase;opacity:0;padding:0 16px}
+#wipe b span{display:block}#wipe b span:first-child{font-style:italic;font-weight:300}
+#wipe.go b{animation:word 1.05s both}
+@keyframes sweep{0%{translate:110% 0}38%,62%{translate:0 0}100%{translate:-110% 0}}
+@keyframes word{0%,22%{opacity:0;translate:60px 0}40%,60%{opacity:1;translate:0 0}78%,100%{opacity:0;translate:-60px 0}}
+#home.on .pro,#home.on .head,#home.on figure{animation:show .6s .15s cubic-bezier(.16,1,.3,1) both}
+#home.on figure:nth-child(2){animation-delay:.23s}#home.on figure:nth-child(3){animation-delay:.31s}#home.on figure:nth-child(n+4){animation-delay:.39s}
+@keyframes show{from{opacity:0;clip-path:inset(100% 0 0 0)}to{opacity:1;clip-path:inset(0)}}
 </style></head><body><div id="turn">Xoay dọc điện thoại lại nha 🐾</div>
 <div id="gate"><div class="ava"><img src="img/paw.jpg" alt="Chân mèo"><b>🐾</b></div><div class="silver">Nhà của Bạc</div><small>CREATOR ROLEPLAY | SILVER.</small><div>⌎₍ ^. .^₎</div><div>— trại cải tạo mèo hoang 🐾</div><button id="enter">Bước vào trại</button></div>
 <div id="slash"><img src="img/claw.png" alt=""></div><div id="grain"></div>
@@ -635,6 +649,9 @@ const home=document.createElement("div"),tab=document.createElement("button");ho
 home.innerHTML=`<div class="wrap"><div class="pro"><img src="img/paw.jpg" alt="Silver"><h2>Nhà của Bạc</h2><small>CREATOR ROLEPLAY | SILVER.</small><p>⌎₍ ^. .^₎<br>— trại cải tạo mèo hoang 🐾</p></div><h3 class="head"><i>the</i>Strays<em>(07)</em></h3><div class="list">${C.map((c,i)=>`<figure><img src="${c.img}" alt="${c.name}" loading="lazy"><b>No.0${i+1}</b><figcaption>${c.name.split(" ").map(w=>`<span>${w}</span>`).join("")}</figcaption><button data-i="${i}">Read story</button><a href="${c.link}" target="_blank" rel="noopener">Chat ↗</a></figure>`).join("")}</div></div>`;
 document.body.append(home,tab);
 const showHome=on=>{home.classList.toggle("on",on);document.documentElement.style.overflow=on?"hidden":"";tab.textContent=on?"Close":"Index"};
-tab.onclick=()=>showHome(!home.classList.contains("on"));
-home.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;showHome(false);const x=pics[b.dataset.i].offsetLeft;cur=x;scrollTo(0,x)});
+const wipe=document.createElement("div");wipe.id="wipe";wipe.innerHTML="<i></i><i></i><b></b>";document.body.append(wipe);
+let busy=false;const flip=(word,swap)=>{if(calm)return swap();if(busy)return;busy=true;const b=wipe.querySelector("b");b.innerHTML=word.split(" ").map(w=>`<span>${w}</span>`).join("");wipe.classList.add("go");
+setTimeout(swap,430);setTimeout(()=>{wipe.classList.remove("go");busy=false},1050)};
+tab.onclick=()=>{const on=!home.classList.contains("on");flip(on?"the Strays":"Nhà của Bạc",()=>{if(on)home.scrollTop=0;showHome(on)})};
+home.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;flip(C[b.dataset.i].name,()=>{showHome(false);const x=pics[b.dataset.i].offsetLeft;cur=x;scrollTo(0,x)})});
 </script></body></html>
