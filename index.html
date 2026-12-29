@@ -534,8 +534,8 @@ const MCB=["“Mày với anh Cường sao rồi?”", "“Ly hôn rồi.”", "
 const mcC=C.find(c=>c.name==="MẠNH CƯỜNG"),mcT=strip.querySelector('.txt[data-n="MẠNH CƯỜNG"]'),mcAfter=pics[C.indexOf(mcC)+1];
 mcC.link="https://aistudio.google.com/app/prompts?state=%7B%22ids%22%3A%5B%221VMzW0TtIztg7jBocXbOuRRE-7Z532wiR%22%5D%2C%22action%22%3A%22open%22%2C%22userId%22%3A%22114153134586192175178%22%2C%22resourceKeys%22%3A%7B%7D%7D&usp=drive_link";
 {const btns=mcT.querySelector(".btns");mcT.className="txt ex card";
-mcT.innerHTML=`<div class="rings"><i></i><i></i></div><h3><span>Mạnh</span><span>Cường</span></h3><b class="stamp">CHỒNG CŨ</b><p class="tags">Trai Hải Phòng · AgeGap · 35</p><p class="q">“Em bé, ăn chưa?”</p><p class="note"></p>`;
-mcT.querySelector(".note").textContent="୨୧  𝒏𝒐𝒕𝒊𝒄𝒆 : boy phố dề huơu TvT chồng tâm cơ xin đừng chọt ghẹo";mcT.append(btns);btns.querySelector("a").href=mcC.link}
+mcT.innerHTML=`<div class="rings"><i></i><i></i></div><h3><span>Mạnh</span><span>Cường</span></h3><b class="stamp">CHỒNG CŨ</b><p class="tags">Trai Hải Phòng · AgeGap · 35</p><p class="q">“Em bé, ăn chưa?”</p>`;
+mcT.append(btns);btns.querySelector("a").href=mcC.link}
 function cuong(){
 const put=(cls,html)=>{const e=document.createElement("section");e.className="txt ex "+cls;e.dataset.s=mcC.name;e.innerHTML=html;strip.insertBefore(e,mcAfter);return e};
 const at=(a,t)=>a.findIndex(x=>x.startsWith(t));
