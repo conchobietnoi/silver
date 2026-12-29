@@ -435,6 +435,23 @@ body.open #tab{display:block}
 body.open #tab{display:flex}
 #tab button{margin:0;border:1px solid #fff6;border-bottom:0;border-radius:9px 9px 0 0;background:#050505cc;color:#fff;padding:8px 13px 9px;font:italic 500 17px/1 'Cormorant Garamond',serif;cursor:pointer;clip-path:none}
 #tab button.sel{background:#f1efec;color:#111;border-color:#f1efec;font-weight:700}
+#tab{top:14px;gap:6px;border:0}
+#tab button{border:1px solid #fff7;border-radius:0;padding:9px 11px;font:300 10px/1 'Be Vietnam Pro',sans-serif;letter-spacing:.18em;text-transform:uppercase;background:#05050599;color:#fffc}
+#tab button.sel{background:#f1efec;border-color:#f1efec;color:#111;font-weight:500}
+#home figure button,#home figure a{font:300 10px/1 'Be Vietnam Pro',sans-serif;letter-spacing:.22em;text-transform:uppercase;padding:12px 4px;margin-top:6px;border-color:#fff4}
+#home figure a{border-color:var(--r)}
+#strip>.hello{width:100vw;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;text-align:center;padding:64px 20px 24px;box-sizing:border-box;background:#050505;color:#e8e6e3}
+.hello .av{width:min(30vw,17vh,128px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--r)}
+.hello h2{font:700 min(10vw,6vh,46px)/1.25 'Cormorant Garamond',serif;margin:0}
+.hello small{font:300 10px/1.8 'Be Vietnam Pro',sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.hello .crew{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,340px,44vh);margin-top:1vh}
+.hello .crew button{margin:0;padding:0;border:1px solid #fff4;background:none;aspect-ratio:3/4;cursor:pointer;clip-path:none;border-radius:0}
+.hello .crew img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:grayscale(1) contrast(1.15)}
+.hello .crew span{display:grid;place-items:center;border:1px solid var(--r);font:italic 300 22px/1 'Cormorant Garamond',serif;color:#fff}
+.hello .go{font:italic 500 20px/1.4 'Cormorant Garamond',serif;margin-top:1.5vh}
+.hello .go b{display:block;font:300 28px/1 'Cormorant Garamond',serif;color:var(--r);animation:down 1.3s ease-in-out infinite}
+@keyframes down{0%,100%{translate:0 -4px}50%{translate:0 8px}}
+@media(min-width:760px){#strip>.hello{width:430px}}
 </style></head><body><div id="turn">Xoay dọc điện thoại lại nha 🐾</div>
 <div id="gate"><div class="ava"><img src="img/paw.jpg" alt="Chân mèo"><b>🐾</b></div><div class="silver">Nhà của Bạc</div><small>CREATOR ROLEPLAY | SILVER.</small><div>⌎₍ ^. .^₎</div><div>— trại cải tạo mèo hoang 🐾</div><button id="enter">Bước vào trại</button></div>
 <div id="slash"><img src="img/claw.png" alt=""></div><div id="grain"></div>
@@ -650,7 +667,7 @@ $("#close").onclick=()=>dlg.close();
 $("#copy").onclick=()=>navigator.clipboard.writeText(text).then(()=>$("#copy").textContent="Đã copy ✓").catch(()=>$("#copy").textContent="Bôi đen để copy nha");
 /* tab danh sách: hồ sơ creator + toàn bộ char */
 const home=document.createElement("div"),tab=document.createElement("div");home.id="home";tab.id="tab";tab.innerHTML=`<button data-v="file" class="sel">The File</button><button data-v="roster">The Roster</button>`;
-home.innerHTML=`<div class="wrap"><div class="pro"><img src="img/paw.jpg" alt="Silver"><h2>Nhà của Bạc</h2><small>CREATOR ROLEPLAY | SILVER.</small><p>⌎₍ ^. .^₎<br>— trại cải tạo mèo hoang 🐾</p></div><h3 class="head"><i>the</i>Roster<em>(07)</em></h3><div class="list">${C.map((c,i)=>`<figure><img src="${c.img}" alt="${c.name}" loading="lazy"><b>No.0${i+1}</b><figcaption>${c.name.split(" ").map(w=>`<span>${w}</span>`).join("")}</figcaption><button data-i="${i}">Read story</button><a href="${c.link}" target="_blank" rel="noopener">Chat ↗</a></figure>`).join("")}</div></div>`;
+home.innerHTML=`<div class="wrap"><div class="pro"><img src="img/bac.jpg" alt="Người Tệ Bạc"><h2>Người Tệ Bạc</h2><small>CREATOR ROLEPLAY | SILVER.</small><p>⌎₍ ^. .^₎<br>— trại cải tạo mèo hoang 🐾</p></div><h3 class="head"><i>the</i>Roster<em>(07)</em></h3><div class="list">${C.map((c,i)=>`<figure><img src="${c.img}" alt="${c.name}" loading="lazy"><b>No.0${i+1}</b><figcaption>${c.name.split(" ").map(w=>`<span>${w}</span>`).join("")}</figcaption><button data-i="${i}">Read story</button><a href="${c.link}" target="_blank" rel="noopener">Chat ↗</a></figure>`).join("")}</div></div>`;
 document.body.append(home,tab);
 const showHome=on=>{home.classList.toggle("on",on);document.documentElement.style.overflow=on?"hidden":"";tab.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",(x.dataset.v==="roster")===on))};
 const wipe=document.createElement("div");wipe.id="wipe";wipe.innerHTML="<i></i><i></i><b></b>";document.body.append(wipe);
@@ -658,4 +675,9 @@ let busy=false;const flip=(word,swap)=>{if(calm)return swap();if(busy)return;bus
 setTimeout(swap,430);setTimeout(()=>{wipe.classList.remove("go");busy=false},1050)};
 tab.onclick=e=>{const b=e.target.closest("button");if(!b||b.classList.contains("sel"))return;const on=b.dataset.v==="roster";flip(on?"the Roster":"the File",()=>{if(on)home.scrollTop=0;showHome(on)})};
 home.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;flip(C[b.dataset.i].name,()=>{showHome(false);const x=pics[b.dataset.i].offsetLeft;cur=x;scrollTo(0,x)})});
+/* trang mở đầu: pro5 + đủ mặt tụi nhỏ + chỉ cách lướt */
+const hello=document.createElement("section");hello.className="hello";
+hello.innerHTML=`<img class="av" src="img/bac.jpg" alt="Người Tệ Bạc"><h2>Người Tệ Bạc</h2><small>nhacua.bac<br>Creator roleplay | Silver.</small><div class="crew">${C.map((c,i)=>`<button data-i="${i}" aria-label="${c.name}"><img src="${c.img}" alt="${c.name}"></button>`).join("")}<span>(07)</span></div><div class="go">vuốt xuống để coi<b>↓</b></div>`;
+strip.prepend(hello);size();
+hello.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;flip(C[b.dataset.i].name,()=>{const x=pics[b.dataset.i].offsetLeft;cur=x;scrollTo(0,x)})});
 </script></body></html>
