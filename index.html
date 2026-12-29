@@ -581,6 +581,14 @@ st.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].cli
 st.addEventListener("touchmove",e=>{const x=e.touches[0].clientX,y=e.touches[0].clientY;if(Math.abs(x-tx)>Math.abs(y-ty))scrollBy(0,(tx-x)*1.6);tx=x;ty=y},{passive:true});
 addEventListener("wheel",e=>{if(entered&&!dlg.open&&Math.abs(e.deltaX)>Math.abs(e.deltaY))scrollBy(0,e.deltaX)},{passive:true});
 addEventListener("keydown",e=>{if(dlg.open||!entered)return;if(e.key==="ArrowRight")scrollBy({top:innerWidth*.6,behavior:"smooth"});if(e.key==="ArrowLeft")scrollBy({top:-innerWidth*.6,behavior:"smooth"})});
+/* điện thoại: thả tay ra thì trang tự khớp mép, khỏi lệch */
+if(touch){let down=false,tm,from=0,dir=0;
+const settle=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(down||!entered||dlg.open)return;const y=scrollY,w=innerWidth,L=[...strip.children].map(p=>p.offsetLeft);
+const t=dir>0?L.find(l=>l>=y-w*.15):dir<0?L.filter(l=>l<=y+w*.15).pop():undefined;
+if(t!==undefined&&Math.abs(t-y)>1&&Math.abs(t-y)<w&&t<=max()){dir=0;scrollTo({top:t,behavior:"smooth"})}},180)};
+addEventListener("touchstart",()=>{down=true;from=scrollY;clearTimeout(tm)},{passive:true});
+for(const e of ["touchend","touchcancel"])addEventListener(e,()=>{down=false;if(Math.abs(scrollY-from)>4)dir=Math.sign(scrollY-from);settle()},{passive:true});
+addEventListener("scroll",()=>{if(dir)settle()},{passive:true});}
 $("#enter").onclick=()=>{if(!calm){$("#slash").classList.add("go");$("#gate").classList.add("hit")}$("#gate").classList.add("off");scrollTo(0,0);setTimeout(()=>{entered=true;document.body.classList.add("open");size()},calm?0:1300)};
 $("#close").onclick=()=>dlg.close();
 $("#copy").onclick=()=>navigator.clipboard.writeText(text).then(()=>$("#copy").textContent="Đã copy ✓").catch(()=>$("#copy").textContent="Bôi đen để copy nha");
