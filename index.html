@@ -457,6 +457,9 @@ body.open #tab{display:flex}
 .hello .go text{font:300 8.5px 'Be Vietnam Pro',sans-serif;letter-spacing:.14em;text-transform:uppercase;fill:#e8e6e3}
 .hello .go b{font-size:22px;animation:down 1.6s ease-in-out infinite}
 @keyframes turn{to{rotate:360deg}}
+.hello .dc,#home .pro .dc{display:inline-block;color:#fff;text-decoration:none;border:1px solid #fff7;padding:9px 16px;font:300 11px/1 'Be Vietnam Pro',sans-serif;letter-spacing:.18em}
+#home .pro .dc{margin:4px 0 12px}
+.hello .dc:active,#home .pro .dc:active{background:var(--r);border-color:var(--r)}
 </style></head><body><div id="turn">Xoay dọc điện thoại lại nha 🐾</div>
 <div id="gate"><div class="ava"><img src="img/paw.jpg" alt="Chân mèo"><b>🐾</b></div><div class="silver">Nhà của Bạc</div><small>CREATOR ROLEPLAY | SILVER.</small><div>⌎₍ ^. .^₎</div><div>— trại cải tạo mèo hoang 🐾</div><button id="enter">Bước vào trại</button></div>
 <div id="slash"><img src="img/claw.png" alt=""></div><div id="grain"></div>
@@ -672,7 +675,7 @@ $("#close").onclick=()=>dlg.close();
 $("#copy").onclick=()=>navigator.clipboard.writeText(text).then(()=>$("#copy").textContent="Đã copy ✓").catch(()=>$("#copy").textContent="Bôi đen để copy nha");
 /* tab danh sách: hồ sơ creator + toàn bộ char */
 const home=document.createElement("div"),tab=document.createElement("div");home.id="home";tab.id="tab";tab.innerHTML=`<button data-v="file" class="sel">The File</button><button data-v="roster">The Roster</button>`;
-home.innerHTML=`<div class="wrap"><div class="pro"><img src="img/bac.jpg" alt="Người Tệ Bạc"><h2>Người Tệ Bạc</h2><small>CREATOR ROLEPLAY | SILVER.</small><p>⌎₍ ^. .^₎<br>— trại cải tạo mèo hoang 🐾</p></div><h3 class="head"><i>the</i>Roster<em>(07)</em></h3><div class="list">${C.map((c,i)=>`<figure><img src="${c.img}" alt="${c.name}" loading="lazy"><b>No.0${i+1}</b><figcaption>${c.name.split(" ").map(w=>`<span>${w}</span>`).join("")}</figcaption><button data-i="${i}">Read story</button><a href="${c.link}" target="_blank" rel="noopener">Chat ↗</a></figure>`).join("")}</div></div>`;
+home.innerHTML=`<div class="wrap"><div class="pro"><img src="img/bac.jpg" alt="Người Tệ Bạc"><h2>Người Tệ Bạc</h2><a class="dc" href="https://discord.com/users/1573950352028606514" target="_blank" rel="noopener">nhacua.bac ↗</a><small>CREATOR ROLEPLAY | SILVER.</small><p>⌎₍ ^. .^₎<br>— trại cải tạo mèo hoang 🐾</p></div><h3 class="head"><i>the</i>Roster<em>(07)</em></h3><div class="list">${C.map((c,i)=>`<figure><img src="${c.img}" alt="${c.name}" loading="lazy"><b>No.0${i+1}</b><figcaption>${c.name.split(" ").map(w=>`<span>${w}</span>`).join("")}</figcaption><button data-i="${i}">Read story</button><a href="${c.link}" target="_blank" rel="noopener">Chat ↗</a></figure>`).join("")}</div></div>`;
 document.body.append(home,tab);
 const showHome=on=>{home.classList.toggle("on",on);document.documentElement.style.overflow=on?"hidden":"";tab.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",(x.dataset.v==="roster")===on))};
 const wipe=document.createElement("div");wipe.id="wipe";wipe.innerHTML="<i></i><i></i><b></b>";document.body.append(wipe);
@@ -682,7 +685,7 @@ tab.onclick=e=>{const b=e.target.closest("button");if(!b||b.classList.contains("
 home.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;flip(C[b.dataset.i].name,()=>{showHome(false);const x=pics[b.dataset.i].offsetLeft;cur=x;scrollTo(0,x)})});
 /* trang mở đầu: pro5 + đủ mặt tụi nhỏ + chỉ cách lướt */
 const hello=document.createElement("section");hello.className="hello";
-hello.innerHTML=`<img class="av" src="img/bac.jpg" alt="Người Tệ Bạc"><h2>Người Tệ Bạc</h2><small>nhacua.bac<br>Creator roleplay | Silver.</small><div class="crew">${C.map((c,i)=>`<button data-i="${i}" aria-label="${c.name}"><img src="${c.img}" alt="${c.name}"></button>`).join("")}<span>(07)</span></div><div class="go" aria-label="scroll to read"><svg viewBox="0 0 100 100"><path id="ring" d="M50 13a37 37 0 1 1-.1 0" fill="none"/><text><textPath href="#ring" textLength="230">scroll to read · scroll to read ·</textPath></text></svg><b>↓</b></div>`;
+hello.innerHTML=`<img class="av" src="img/bac.jpg" alt="Người Tệ Bạc"><h2>Người Tệ Bạc</h2><a class="dc" href="https://discord.com/users/1573950352028606514" target="_blank" rel="noopener">nhacua.bac ↗</a><small>Creator roleplay | Silver.</small><div class="crew">${C.map((c,i)=>`<button data-i="${i}" aria-label="${c.name}"><img src="${c.img}" alt="${c.name}"></button>`).join("")}<span>(07)</span></div><div class="go" aria-label="scroll to read"><svg viewBox="0 0 100 100"><path id="ring" d="M50 13a37 37 0 1 1-.1 0" fill="none"/><text><textPath href="#ring" textLength="230">scroll to read · scroll to read ·</textPath></text></svg><b>↓</b></div>`;
 strip.prepend(hello);size();
 hello.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;flip(C[b.dataset.i].name,()=>{const x=pics[b.dataset.i].offsetLeft;cur=x;scrollTo(0,x)})});
 </script></body></html>
